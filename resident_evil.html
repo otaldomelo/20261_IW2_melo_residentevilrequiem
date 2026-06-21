@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Evil</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style1.css">
+
+    <script>
+        $(document).ready(function () {
+
+            $("#mostrar").click(function () {
+                $("#textoH").slideToggle(400);
+                $(this).attr('aria-expanded', function (_, val) { return val === "true" ? "false" : "true" });
+            });
+
+            $("#lista-personagens").on('click', '.personagem-card', function () {
+                $(this).find('img').fadeToggle(400);
+            });
+
+            $("#lista-personagens").on('dblclick', '.personagem-card', function () {
+                var $img = $(this).find('img');
+                $img.css({ position: 'relative', left: '0px', top: '0px' });
+
+                $img.animate({ left: '50px', top: '0px' }, 400, 'swing')
+                    .animate({ left: '70px', top: '50px' }, 400, 'swing')
+                    .animate({ left: '50px', top: '100px' }, 400, 'swing')
+                    .animate({ left: '0px', top: '50px' }, 400, 'swing')
+                    .animate({ left: '0px', top: '0px' }, 400, 'swing');
+            });
+
+            $("#btnArmas").on('click', function () {
+                $("#armamentos").slideToggle(400);
+                $(this).attr('aria-expanded', function (_, val) { return val === "true" ? "false" : "true" });
+            });
+
+            $("#armas").on('mouseenter', 'tr', function () {
+                $(this).addClass('linha-destaque');
+            }).on('mouseleave', 'tr', function () {
+                $(this).removeClass('linha-destaque');
+            });
+
+            $('.navbar-nav .nav-link').on('click', function(e) {
+                var href = $(this).attr('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    var target = $(href);
+                    if (target.length) {
+                        $('html, body').animate({
+                            scrollTop: target.offset().top - $('.navbar').outerHeight()
+                        }, 500);
+                    }
+                    $('.navbar-nav .nav-link').removeClass('active');
+                    $(this).addClass('active');
+                    $('.navbar-collapse').collapse('hide');
+                }
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="resident_evil.html">
+                <i class="bi bi-virus2 text-danger"></i>
+                <span class="text-">RESIDENT</span>
+                <span class="text-light">EVIL</span>
+            </a>
+            <button class="navbar-toggler border-danger" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="resident_evil.html">
+                            <i class="bi bi-house-fill"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#historia">
+                            <i class="bi bi-book-fill"></i> História
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#personagens">
+                            <i class="bi bi-people-fill"></i> Personagens
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#armamentos">
+                            <i class="bi bi-shield-exclamation"></i> Armamentos
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container-fluid py-5">
+        <section id="historia" class="mb-5">
+            <h1 class="mb-3">HISTÓRIA</h1>
+            <button id="mostrar" class="btn btn-danger mb-3" aria-expanded="false" aria-controls="textoH">
+                Clique aqui para saber mais
+            </button>
+            <div id="textoH" class="alert alert-secondary" style="display: none;">
+                Um corpo foi encontrado em um hotel abandonado no Centro-Oeste, o mais recente de uma série misteriosa
+                de mortes ocorridas em todo o território dos Estados Unidos.
+                A analista de inteligência do FBI Grace Ashcroft foi designada para o caso, no mesmo local onde sua mãe
+                foi assassinada oito anos antes. Porém, quando a notícia de que um policial desapareceu no hotel é
+                revelada,
+                o agente veterano Leon S. Kennedy também é enviado ao local.
+                Conforme os caminhos de Grace e Leon se cruzam, eles precisam enfrentar seus passados e descobrir a
+                verdade
+                por trás do Incidente em Raccoon City que mudou o mundo para sempre. Mas enquanto os terrores de suas
+                memórias
+                ecoam em suas mentes, eles reviverão o pesadelo... ou por fim oferecerão um réquiem para os mortos?
+            </div>
+        </section>
+
+        <section id="personagens" class="mb-5">
+            <h1 class="mb-4">PERSONAGENS</h1>
+            <div id="lista-personagens" class="d-flex justify-content-center flex-nowrap gap-4">
+                <div class="card personagem-card bg-dark text-light" style="width: 18rem;">
+                    <img src="img/character_leon_thumb1.webp" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Leon Kennedy</h5>
+                    </div>
+                </div>
+                <div class="card personagem-card bg-dark text-light" style="width: 18rem;">
+                    <img src="img/character_grace_thumb1.webp" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Grace Ashcroft</h5>
+                    </div>
+                </div>
+                <div class="card personagem-card bg-dark text-light" style="width: 18rem;">
+                    <img src="img/character_emily_thumb1.webp" class="card-img-top" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Emily Ashcroft</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="form-text mt-2">Clique em um personagem para ver sua imagem, dê dois cliques para ver a animação</div>
+        </section>
+
+        <section>
+            <div class="d-flex align-items-center mb-3">
+                <h1 class="me-auto mb-0">Tabela de Armamentos</h1>
+                <button id="btnArmas" class="btn btn-secondary" aria-expanded="false" aria-controls="armamentos">Veja
+                    aqui a tabela</button>
+            </div>
+            <div id="armamentos" style="display: none;">
+                <div class="table-responsive">
+                    <table id="armas" class="table table-dark table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Dano</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>REQUIEM</td>
+                                <td>ALTO</td>
+                            </tr>
+                            <tr>
+                                <td>REDEMPTION</td>
+                                <td>ALTO</td>
+                            </tr>
+                            <tr>
+                                <td>M232</td>
+                                <td>MÉDIO</td>
+                            </tr>
+                            <tr>
+                                <td>STIRI</td>
+                                <td>BAIXO</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
